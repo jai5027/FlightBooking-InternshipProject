@@ -1,0 +1,590 @@
+.traveller-wrapper {
+  position: relative;
+  max-width: 360px;
+}
+
+.traveller-input {
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.traveller-input:hover {
+   background-color: rgba(255, 255, 255, 0.4);
+   border: 1px solid rgba(255, 255, 255, 0.25);
+   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.traveller-box {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 16px;
+  z-index: 100;
+}
+
+.hidden {
+  display: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.select-box {
+  width: 140px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.counter-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 18px;
+  background: #fff;
+}
+
+.count {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+
+/* LIST OF AIRPORTS */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+
+/* Suggestion dropdown container */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 6px);   /* 🔥 input ke bilkul niche */
+  left: 0;
+  width: 100%;
+  max-height: 260px;
+  overflow-y: auto;
+
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+  padding: 6px 0;
+  z-index: 999;
+
+  /* 🔥 MOST IMPORTANT */
+  display: none;
+}
+
+
+/* Each suggestion item */
+.suggestion-item {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #111;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.suggestion-item:hover {
+  background: rgba(18, 59, 102, 0.1);
+}
+
+/* Scrollbar */
+.suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+.suggestions::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+}
+
+
+
+
+/* ===== PREVENT BACKGROUND SCROLL ===== */
+body.loading {
+  height: 100vh;
+  overflow: hidden !important;
+  position: fixed;
+  width: 100%;
+}
+
+
+/* ===== MAIN LOADER ===== */
+
+.flight-loader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background:
+    radial-gradient(circle at top, #eaf3ff 0%, #ffffff 60%),
+    linear-gradient(135deg, #f5f9ff, #ffffff);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999999;
+  overflow: hidden;
+}
+
+/* ===============================
+   FLOATING PARTICLES BACKGROUND
+================================ */
+
+.flight-loader::before,
+.flight-loader::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+/* small dots */
+.flight-loader::before {
+  content: "";
+  position: absolute;
+  inset: -200px; /* 🔥 extra area so blank na aaye */
+
+  background-image:
+    url("images/miniplane.png"),
+    radial-gradient(#8bb8ff 1.5px, transparent 1.5px);
+
+  background-size:
+    80px 80px,
+    30px 30px;
+
+  background-repeat: repeat;
+
+  opacity: 0.15;
+
+  animation: floatBg 90s linear infinite;
+}
+
+/* ========================= */
+/* BIG SOFT FLOATING DOTS */
+/* ========================= */
+
+.flight-loader::after {
+  content: "";
+  position: absolute;
+  inset: -300px; /* 🔥 VERY IMPORTANT */
+
+  background-image:
+    radial-gradient(#cfe1ff 3px, transparent 3px);
+
+  background-size: 140px 140px;
+
+  opacity: 0.25;
+
+  animation: floatBgReverse 90s linear infinite;
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes floatBg {
+  from {
+    background-position:
+      -3000px 3000px,
+      1500px 1500px;
+  }
+
+  to {
+    background-position:
+      0 0,
+      0 0;
+  }
+}
+
+@keyframes floatBgReverse {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 2000px -2000px;
+  }
+}
+
+
+/* hide */
+.hidden {
+  display: none;
+}
+
+/* ===== ROUTE CONTAINER ===== */
+
+.route-box {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-bottom: 30px;
+  position: relative;
+
+  /* ✨ glass transparent bg */
+  background: rgba(255, 255, 255, 0.45);
+
+  /* 🔮 blur glass effect */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* 🧊 rounded card */
+  padding: 18px 30px;
+  border-radius: 18px;
+
+  /* 🌑 soft black shadow */
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+
+/* ===== CITY TEXT ===== */
+
+.city {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0b2a5f;
+  letter-spacing: 1px;
+}
+
+/* ===== ROUTE LINE ===== */
+
+.route-line {
+  position: relative;
+  width: 280px;
+  height: 6px;
+  border-radius: 50px;
+  background: linear-gradient(
+    90deg,
+    #dbe9ff,
+    #b7d2ff,
+    #dbe9ff
+  );
+  overflow: hidden;
+}
+
+/* animated moving light */
+.route-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,123,255,0.6),
+    transparent
+  );
+  animation: runwayGlow 1.9s linear infinite;
+}
+
+/* ✈ CSS PLANE */
+.plane {
+  position: absolute;
+  top: -18px;
+  left: -50px;
+
+  width: 38px;
+  height: 38px;
+
+  /* ✈ modern blue gradient */
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #0a58ff
+  );
+
+  /* airplane shape */
+  clip-path: polygon(
+    0% 50%,
+    58% 18%,
+    60% 0%,
+    100% 50%,
+    60% 100%,
+    58% 82%
+  );
+
+  /* ✨ glow + depth */
+  filter:
+    drop-shadow(0 6px 14px rgba(0, 85, 255, 0.55))
+    drop-shadow(0 0 8px rgba(0, 123, 255, 0.6));
+
+  transform-origin: center;
+
+  animation: flyPlane 1.8s cubic-bezier(.4,0,.2,1) infinite;
+}
+
+
+/* ✨ small trail */
+.plane::after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background: linear-gradient(
+    to left,
+    rgba(0,123,255,0.7),
+    transparent
+  );
+  transform: translateY(-50%);
+}
+
+/* ANIMATIONS */
+
+@keyframes flyPlane {
+  0% {
+    left: -50px;
+    transform: translateY(0) scale(0.9) rotate(-2deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-6px) scale(1) rotate(2deg);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(100% + 40px);
+    transform: translateY(0) scale(1.05) rotate(-1deg);
+    opacity: 0;
+  }
+}
+
+
+@keyframes runwayGlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .route-line {
+    width: 200px;
+  }
+
+  .plane {
+    width: 26px;
+    height: 26px;
+    top: -12px;
+  }
+}
+
+
+
+/* ===== TEXT ===== */
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 700;
+
+  /* ✨ premium gradient text */
+  background: linear-gradient(
+    90deg,
+    #000000,
+    #12d0ff,
+    #000000
+  );
+  background-size: 200% auto;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  letter-spacing: 0.8px;
+  text-align: center;
+
+  animation:
+    shimmerText 2.2s ease-in-out infinite,
+    fadeText 1.6s ease-in-out infinite;
+
+  margin-top: 6px;
+}
+
+/* ✨ smooth shine movement */
+@keyframes shimmerText {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* 🌫 soft breathing */
+@keyframes fadeText {
+  0%   { opacity: 0.55; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+
+
+/* ===== MODERN FLIGHT ANIMATIONS ===== */
+
+@keyframes fly {
+  0% {
+    left: -80px;
+    transform: translateY(0) scale(0.9) rotate(-2deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  40% {
+    transform: translateY(-6px) scale(1) rotate(2deg);
+  }
+
+  70% {
+    transform: translateY(2px) scale(1.03) rotate(-1deg);
+  }
+
+  100% {
+    left: calc(100% + 60px);
+    transform: translateY(0) scale(1.05) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* ✨ soft glowing movement */
+
+@keyframes glowMove {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+/* 🔵 breathing pulse */
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.35;
+  }
+}
+
+/* 🌫 smooth screen fade */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ✨ premium blinking text */
+
+@keyframes textBlink {
+  0% {
+    opacity: 0.4;
+    letter-spacing: 0.3px;
+  }
+  50% {
+    opacity: 1;
+    letter-spacing: 0.6px;
+  }
+  100% {
+    opacity: 0.4;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+  .route-line {
+    width: 170px;
+  }
+
+  .city {
+    font-size: 22px;
+  }
+
+  .plane {
+    width: 40px;
+    top: -22px;
+  }
+
+  .loading-text {
+    font-size: 15px;
+  }
+}

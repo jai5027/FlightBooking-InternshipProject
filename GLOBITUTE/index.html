@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Globitude Travels - Book Flights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo">GLOBITUDE</div>
+  <nav class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Us</a>
+  </nav>
+  <div class="support">
+    <span class="phone">📞 +1-856-513-6369</span>
+    <span class="cta">Speak to an expert now</span>
+  </div>
+</header>
+
+<!-- Main Content -->
+<section class="container">
+
+  <!-- Sidebar -->
+  <div class="filter-wrapper">
+
+  <button class="reset-btn">RESET FILTER</button>
+
+  <div class="filtered-bar">
+    <span>Filtered</span>
+    <span>Flights# 250</span>
+  </div>
+
+  <div class="filter-box">
+    <div class="filter-title">
+  
+      Filter Results
+    </div>
+
+    <div class="section">
+      <div class="section-title">Stops</div>
+
+      <label class="checkbox">
+        <input type="checkbox" checked>
+        <span>Non Stop</span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" checked>
+        <span>1 stop</span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" checked>
+        <span>2+ stops</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="filter-box">
+    <div class="section">
+      <div class="section-title">Airlines</div>
+
+      <label class="checkbox price">
+        <div>
+          <input type="checkbox" checked>
+          <span>Air India</span>
+        </div>
+        <span class="amount">$114.90</span>
+      </label>
+
+      <label class="checkbox price">
+        <div>
+          <input type="checkbox" checked>
+          <span>SPICEJET</span>
+        </div>
+        <span class="amount">$259.80</span>
+      </label>
+
+      <label class="checkbox price">
+        <div>
+          <input type="checkbox" checked>
+          <span>H1</span>
+        </div>
+        <span class="amount">$426.10</span>
+      </label>
+    </div>
+  </div>
+
+</div>
+
+  <!-- Results -->
+  <main class="results">
+
+    
+
+  <!-- Top Banner -->
+  <div class="cheap-banner">
+    <span>Cheapest Published fare - Call Now!</span>
+    <button class="call-btn">📞 +1-856-513-6369</button>
+  </div>
+
+  <h2 class="title">Available Flights</h2>
+    <div id="fligh-Card"></div>
+
+
+
+  </main>
+</section>
+
+<footer class="bottom-bar">
+  Call now for cheapest published fare upto 30% OFF
+  <span>+1-856-513-6369</span>
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const flightData = JSON.parse(
+    localStorage.getItem("flightResults")
+  );
+
+  console.log("FULL DATA →", flightData);
+
+  // ✅ REAL FLIGHTS ARRAY
+  const flights =
+    flightData?.data?.response?.facets?.airlines?.outbound
+ || [];
+
+const response = flightData?.data?.response;
+const duration = flightData?.data?.response?.results?.outboundFlights;
+
+const flightDurations = duration.map(item => {
+  const minutes = item.sg[0].dr;
+  const hours = Math.floor(minutes / 60);
+  const mins  = minutes % 60;
+  const durationText =  `${hours}h ${mins}m`;
+  const Price = item?.fF
+
+  // Arrive Time
+
+  const arriveTime = item?.sg[0]?.ds?.aT;
+
+function formatDateTime12h(timeStr) {
+  if (!timeStr) return "";
+
+  const dateObj = new Date(timeStr);
+
+  // ⏰ Time
+  let hours = dateObj.getHours();
+  const minutes = dateObj.getMinutes();
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12;
+
+  // 📅 Date
+  const day = dateObj.getDate();
+  const month = dateObj.toLocaleString("en-US", { month: "short" });
+  const year = dateObj.getFullYear();
+
+  return `${day} ${month} ${year}, ${hours
+    .toString()
+    .padStart(2, "0")}:${minutes.toString().padStart(2, "0")} ${ampm}`;
+}
+
+const updateArriveTime = formatDateTime12h(arriveTime);
+
+
+// Departure Time
+
+  const DepartureTime = item?.sg[0]?.or?.dT
+ 
+ function formatDateTime12h(timeStr) {
+  if (!timeStr) return "";
+
+  const dateObj = new Date(timeStr);
+
+  // ⏰ Time
+  let hours = dateObj.getHours();
+  const minutes = dateObj.getMinutes();
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12;
+
+  // 📅 Date
+  const day = dateObj.getDate();
+  const month = dateObj.toLocaleString("en-US", { month: "short" });
+  const year = dateObj.getFullYear();
+
+  return `${day} ${month} ${year} ${hours
+    .toString()
+    .padStart(2, "0")}:${minutes.toString().padStart(2, "0")} ${ampm}`;
+}
+
+const updateDepartureTime = formatDateTime12h(DepartureTime);
+   
+
+
+const {
+  origin,
+  destination,
+  provider,
+  journeyType,
+  paxCount,
+  isDomestic,
+  facets,
+  results,
+  dr
+} = response;
+
+
+const container = document.getElementById("fligh-Card");
+
+container.innerHTML = "";
+
+flights.forEach(flight => {
+
+   const card = `
+    <div class="flight-card">
+
+      <!-- AIRLINE -->
+      <div class="airline">
+        <div class="airline-name">${flight.name}</div>
+        <div class="airline-code">
+          ${flight.code}-${flight.count}
+        </div>
+         <div class="price">₹${Price}</div>
+      </div>
+
+     
+
+      <!-- ROUTE -->
+      <div class="route">
+        <div class="city">
+          <strong>${origin}</strong>
+          <span>${updateDepartureTime}</span>
+        </div>
+
+        <div class="middle">
+          <div class="duration">${durationText}</div>
+          <div class="line"></div>
+        
+        </div>
+
+        <div class="city">
+          <strong>${destination}</strong>
+          <span>${updateArriveTime}</span>
+        </div>
+      </div>
+
+      <!-- ACTION -->
+      <div class="action">
+        <button>SELECT</button>
+      </div>
+
+    </div>
+  `;
+  
+  container.insertAdjacentHTML("beforeend", card);
+});
+  
+});
+
+});
+
+
+ 
+</script>
+
+
+
+<script src="demo.js"></script>
+
+</body>
+</html>
